@@ -63,7 +63,9 @@ def all_presence(doc, tag):
 
 
 # ---------- names ----------
-def fold(s): return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
+def fold(s):
+    s = s.replace("\u2019", "'").replace("\u2018", "'")   # typographic apostrophes (O\u2019Reilly); fixed on scoring day, ADDENDUM-real-outputs.md
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
 ROSTER = load_roster()
 def canon(name):
     """Map a dissenter's name as written to a roster name, or None. Full name first, then surname."""
@@ -246,8 +248,12 @@ def f2(x): return "–" if x is None else f"{x:.2f}"
 
 def write_results_md(pre, M, R, RP, path, real_path):
     res = pre["samples"]
-    stand_in = path.parent.name != "results"
+    draft = path.parent.name.startswith("results-draft")
+    stand_in = path.parent.name != "results" and not draft
     L = [f"# Scores against {'a STAND-IN for ' if stand_in else ''}the real manifesto (`{real_path}`)", ""]
+    if draft:
+        L += ["> **Review draft.** Scored on the organizers' unpublished review draft (ADDENDUM-real-outputs.md); the "
+              "registered score is the one on the public version, in `results/`.", ""]
     if stand_in:
         L += ["> **Plumbing test.** The document scored here is not the real manifesto; it stands in for it to check that "
               "every step runs. These numbers say nothing about the prediction.", ""]
