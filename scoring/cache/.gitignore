@@ -1,0 +1,4 @@
+# Cache entries made while the real outputs are unpublished drafts stay local (ADDENDUM-real-outputs.md).
+# Already-tracked entries stay tracked. Delete this file when the organizers publish.
+*
+!.gitignore
