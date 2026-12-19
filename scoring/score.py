@@ -249,7 +249,7 @@ def f2(x): return "–" if x is None else f"{x:.2f}"
 def write_results_md(pre, M, R, RP, path, real_path):
     res = pre["samples"]
     draft = path.parent.name.startswith("results-draft")
-    stand_in = path.parent.name != "results" and not draft
+    stand_in = not path.parent.name.startswith("results")   # dry/ and other plumbing tests; results-<reading>/ are real
     L = [f"# Scores against {'a STAND-IN for ' if stand_in else ''}the real manifesto (`{real_path}`)", ""]
     if draft:
         L += ["> **Review draft.** Scored on the organizers' unpublished review draft (ADDENDUM-real-outputs.md); the "
